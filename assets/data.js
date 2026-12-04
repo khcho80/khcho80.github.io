@@ -99,7 +99,7 @@ window.ALUMNI = [
   ["abroad", "Ather Abbas", "Dr. Ather Abbas", "KAUST (사우디아라비아)", "연구교수", "박사·박사후연구원 2018–2023", "ather-abbas", "유역 환경 데이터 머신러닝 연구"],
   ["abroad", "윤나경", "Nakyung Yoon", "Johns Hopkins University (미국)", "박사과정", "학부 인턴·석사 2021–2022", "nakyung-yoon", "전기화학적 수처리 연구"],
   ["abroad", "이지예", "Jiye Lee", "University of Maryland, College Park (미국)", "박사과정", "학부 인턴·석사 2021–2023", "jiye-lee", "미국 농무부 연구센터에서 유역환경 연구"],
-  ["abroad", "Zeeshan Haider Jaffari", "Dr. Zeeshan Haider Jaffari", "Stevens Institute of Technology (미국)", "", "박사후연구원 2022–2023", "zeeshan-haider-jaffari", "건국대학교 연구교수 역임"],
+  ["abroad", "Zeeshan Haider Jaffari", "Dr. Zeeshan Haider Jaffari", "Stevens Institute of Technology (미국)", "연구교수", "박사후연구원 2022–2023", "zeeshan-haider-jaffari", "건국대학교 연구교수 역임"],
   ["academia", "윤다은", "Dr. Daeun Yun", "영남대학교", "박사후연구원", "석·박사 2020–2025", "daeun-yun", ""],
     ["academia", "유성일", "Sungil Yu", "UNIST", "박사과정", "박사과정 2022–2023", "sungil-yu", ""],
   ["academia", "김수경", "Sukyoung Kim", "POSTECH", "박사과정", "석사 2022–2023", "sukyoung-kim", ""],
