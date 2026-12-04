@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join us · E2AI Lab</title>
+<meta name="description" content="E2AI Lab (Environment & Energy AI Laboratory), Korea University. AI for water treatment, watershed modeling, green hydrogen and environmental risk. 고려대학교 환경·에너지 AI 연구실.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="hero page">
+  <div class="fig"><canvas id="river" aria-hidden="true"></canvas></div>
+  <div class="wrap">
+    <h1 data-ko="E2AI와 함께하세요">Work with E2AI</h1>
+    <p class="lead" data-ko="대학원 진학을 고민하는 학생, 학부 인턴을 원하는 학생, 공동연구를 찾는 기업과 기관 모두 환영합니다.">Prospective graduate students, undergraduate interns, and companies or agencies looking for a research partner are all welcome.</p>
+  </div>
+</section>
+<section class="band"><div class="wrap split">
+  <div class="cta a">
+    <h2 data-ko="학생">Students</h2>
+    <p data-ko="대학원 입학 전에 짧게라도 연구실 인턴 생활을 해 보시길 권합니다. 학부 인턴에 관심 있는 학생은 언제든 연락 주세요.">We recommend a short internship in the lab before you apply to graduate school. Undergraduates interested in an internship can write any time.</p>
+    <ul>
+      <li data-ko="환경공학, 화학공학, 컴퓨터공학 등 전공 무관">Any background: environmental, chemical, computer science and more</li>
+      <li data-ko="Python 경험이 있으면 좋지만 필수는 아닙니다">Python helps but is not required</li>
+      <li data-ko="메일에 이력서와 관심 연구 분야를 적어 주세요">Email a CV and the research area that interests you</li>
+    </ul>
+  </div>
+  <div class="cta b" id="industry">
+    <h2 data-ko="기업·기관">Industry &amp; agencies</h2>
+    <p class="mute" data-ko="수처리·담수화 공정, 유역·수질 관리, 수소·에너지 시스템에서 AI 도입을 고민하신다면 문의 주세요.">If you run treatment plants, manage watersheds or build hydrogen and energy systems and want to bring in AI, get in touch.</p>
+    <ul>
+      <li data-ko="공정 예측·이상 진단·자율 운전 모델 개발">Forecasting, anomaly diagnosis and autonomous operation models</li>
+      <li data-ko="녹조·수질·유량 예측과 위성영상 분석">Algal bloom, water quality and streamflow forecasting with satellite imagery</li>
+      <li data-ko="공동 과제 기획, 기술 자문, 특허 기술이전">Joint proposals, technical advice and patent licensing</li>
+    </ul>
+  </div>
+</div></section>
+<section class="band soft"><div class="wrap split">
+  <div>
+    <h2 data-ko="연락처">Contact</h2>
+    <p class="email" id="email"></p>
+    <div class="btns"><button class="btn" id="copy" data-ko="이메일 복사">Copy email</button><a class="btn line" id="mail" data-ko="메일 보내기">Write an email</a></div>
+    <p class="count" id="copied" aria-live="polite"></p>
+  </div>
+  <div>
+    <h3 data-ko="찾아오시는 길">Visit</h3>
+    <p class="mute" data-ko="고려대학교 건축사회환경공학부<br>서울특별시 성북구 안암로 145, 02841">School of Civil, Environmental, and Architectural Engineering<br>Korea University, 145 Anam-ro, Seongbuk-gu, Seoul 02841</p>
+  </div>
+</div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/layout.js"></script>
+<script>
+{
+E2.river(document.getElementById("river"), { seed: 3, depth: 6, particles: 90 });
+document.getElementById("email").textContent = LAB.email;
+document.getElementById("mail").href = "mailto:" + LAB.email;
+document.getElementById("copy").addEventListener("click", async () => {
+  const out = document.getElementById("copied");
+  try { await navigator.clipboard.writeText(LAB.email); out.textContent = E2.t("Copied.", "복사했습니다."); }
+  catch (e) { out.textContent = E2.t("Copy failed. Select the address above.", "복사하지 못했습니다. 위 주소를 직접 선택해 주세요."); }
+});
+}
+</script>
+</body>
+</html>

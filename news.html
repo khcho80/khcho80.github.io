@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News · E2AI Lab</title>
+<meta name="description" content="E2AI Lab (Environment & Energy AI Laboratory), Korea University. AI for water treatment, watershed modeling, green hydrogen and environmental risk. 고려대학교 환경·에너지 AI 연구실.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="band"><div class="wrap">
+  <h1 data-ko="소식">News</h1>
+  <p class="lead" data-ko="수상, 임용, 연구지원 선정 등 연구실 소식입니다.">Awards, appointments and fellowships from the lab.</p>
+  <ul class="news" id="news" style="margin-top:28px"></ul>
+</div></section>
+<section class="band soft"><div class="wrap">
+  <div class="head-row"><h2 data-ko="연구실의 하루">Life in the lab</h2>
+    <div class="btns"><button class="chip" id="prev" aria-label="Previous">←</button><button class="chip" id="next" aria-label="Next">→</button></div></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Gallery"></div>
+</div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/layout.js"></script>
+<script>
+{
+const {esc, t} = E2;
+function render() {
+  document.getElementById("news").innerHTML = NEWS.map(n =>
+    `<li><time>${esc(n[0].replace("~", ""))}</time><div><span class="tag ${esc(n[1])}">${esc(E2.tag(n[1]))}</span>${esc(t(n[3], n[2]))}${n[4] ? `<img class="nimg" src="${esc(n[4])}" alt="" loading="lazy">` : ""}</div></li>`).join("");
+}
+const gal = document.getElementById("gal");
+gal.innerHTML = GALLERY.map(([c, d, img]) => `<figure><div class="im">${img ? `<img src="${esc(img)}" alt="${esc(c)}" loading="lazy">` : esc(c)}</div>
+  <figcaption>${esc(c)}<span>${esc(d)}</span></figcaption></figure>`).join("");
+const step = dir => gal.scrollBy({ left: dir * gal.clientWidth * .8, behavior: "smooth" });
+document.getElementById("prev").onclick = () => step(-1);
+document.getElementById("next").onclick = () => step(1);
+gal.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+E2.onLang(render);
+}
+</script>
+</body>
+</html>

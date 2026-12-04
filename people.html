@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People · E2AI Lab</title>
+<meta name="description" content="E2AI Lab (Environment & Energy AI Laboratory), Korea University. AI for water treatment, watershed modeling, green hydrogen and environmental risk. 고려대학교 환경·에너지 AI 연구실.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="band"><div class="wrap">
+  <h1 data-ko="구성원">People</h1>
+  <p class="lead" data-ko="박사후연구원, 대학원생, 학부 인턴이 함께 환경·에너지 문제를 AI로 풉니다.">Postdocs, graduate students and undergraduate interns working on environment and energy problems with AI.</p>
+  <div class="pi" id="pi" style="margin-top:32px"></div>
+</div></section>
+<div id="groups"></div>
+<section class="band proud"><div class="wrap head-row" style="margin:0">
+  <div><h2 data-ko="졸업생은 지금">Where our alumni are now</h2><p class="lead" id="alsum" style="margin:0"></p></div>
+  <a class="btn ghost" href="alumni.html" data-ko="졸업생 진로 보기">See alumni careers</a>
+</div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/layout.js"></script>
+<script>
+{
+const {esc, t} = E2;
+const G = [["postdoc", "Postdocs & researchers", "박사후연구원·연구원"], ["phd", "PhD students", "박사과정"], ["ms", "MS students", "석사과정"], ["ug", "Undergraduate interns", "학부 인턴"]];
+const CAREER = { "Professor, Korea University": "고려대학교 교수", "Professor, UNIST": "UNIST 교수", "Associate Professor, UNIST": "UNIST 부교수",
+  "Assistant Professor, UNIST": "UNIST 조교수", "Postdoc, University of Michigan, Ann Arbor": "미시간대학교 박사후연구원", "Postdoc, University of Massachusetts, Amherst": "매사추세츠대학교 애머스트 박사후연구원" };
+const av = (photo, label) => `<span class="av">${photo ? `<img src="assets/people/${esc(photo)}.jpg" alt="" loading="lazy">` : esc(label)}</span>`;
+function render() {
+  document.getElementById("pi").innerHTML = `<div class="ph" role="img" aria-label="${esc(PI.ko)}">${PI.photo ? `<img src="${esc(PI.photo)}" alt="">` : "조"}</div>
+    <div><p class="mute" style="margin:0">${esc(t("Principal investigator", "연구책임자"))}</p>
+    <h2 style="margin:.2em 0 .1em">${esc(t("Prof. " + PI.name, PI.ko + " 교수"))}</h2>
+    <p class="mute" style="margin:0">${esc(t(LAB.school, "고려대학교 건축사회환경공학부"))}</p>
+    <p><span>${esc(LAB.email)}</span> · <a href="${esc(LAB.scholar)}">Google Scholar</a></p>
+    <ul class="cv">${PI.career.map(([y, r]) => `<li><span>${esc(y)}</span>${esc(t(r, CAREER[r]))}</li>`).join("")}</ul></div>`;
+  document.getElementById("groups").innerHTML = G.map(([k, en, ko]) => {
+    const ms = MEMBERS.filter(m => m[0] === k);
+    return `<section class="band" style="padding-top:0"><div class="wrap"><div class="head-row"><h2>${esc(t(en, ko))}</h2><span class="mute">${esc(t(ms.length + " people", ms.length + "명"))}</span></div>
+      <div class="people">${ms.map(m => `<div class="person">${av(m[4], m[1].slice(-2))}<div><b>${esc(t(m[2], m[1]))}</b><small>${esc(t(m[1], m[2]))}</small><span>${esc(m[3])}</span></div></div>`).join("")}</div></div></section>`;
+  }).join("");
+  const p = ALUMNI.filter(a => a[0] === "prof").length, i = ALUMNI.filter(a => a[0] === "inst").length;
+  document.getElementById("alsum").textContent = t(`${p} professors, ${i} at national labs and agencies, and more abroad and in industry.`,
+    `대학 교수 ${p}명, 정부출연연구소·공공기관 ${i}명, 그리고 해외와 기업에서 활약하고 있습니다.`);
+}
+E2.onLang(render);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alumni · E2AI Lab</title>
+<meta name="description" content="E2AI Lab (Environment & Energy AI Laboratory), Korea University. AI for water treatment, watershed modeling, green hydrogen and environmental risk. 고려대학교 환경·에너지 AI 연구실.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="band proud"><div class="wrap">
+  <h1 style="color:#fff" data-ko="졸업생 진로">Alumni careers</h1>
+  <p class="lead" data-ko="UNIST 시절부터 고려대학교까지, E2AI에서 연구한 박사와 석사들은 대학 교수, 정부출연연구소 연구원, 해외 연구자, 기업 AI 엔지니어로 활약하고 있습니다.">From our UNIST years to Korea University, PhDs and master's graduates of E2AI now work as professors, national lab researchers, scientists abroad and AI engineers.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="wall" id="wall"></div>
+</div></section>
+<section class="band"><div class="wrap" id="kinds"></div></section>
+<section class="band soft"><div class="wrap split">
+  <div><h2 data-ko="다음 주인공은 당신입니다">You could be next</h2>
+    <p class="lead" data-ko="연구실에서는 국제 학술지 주저자 논문, 학회 발표, 해외 학술교류, 연구 펠로우십 지원을 통해 졸업 후 교수와 연구자로 성장할 수 있도록 돕습니다.">We help students grow into professors and researchers through first-author journal papers, conference talks, international exchanges and fellowship applications.</p></div>
+  <div class="cta b"><h3 data-ko="졸업생 소식을 알려 주세요">Alumni: tell us your news</h3>
+    <p class="mute" data-ko="새 자리로 옮기셨거나 소식이 있으면 메일로 알려 주세요. 이 페이지에 반영하겠습니다.">Moved to a new position? Email us and we will update this page.</p>
+    <p class="email" id="email" style="font-size:18px"></p></div>
+</div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/layout.js"></script>
+<script>
+{
+const {esc, t} = E2;
+document.getElementById("email").textContent = LAB.email;
+const n = k => ALUMNI.filter(a => a[0] === k).length;
+const av = a => `<span class="av">${a[6] ? `<img src="assets/people/${esc(a[6])}.jpg" alt="" loading="lazy">` : esc(/[가-힣]/.test(a[1]) ? a[1].slice(-2) : a[1].split(" ").map(w => w[0]).join("").slice(0, 2))}</span>`;
+function render() {
+  document.getElementById("kpis").innerHTML = ALUMNI_KINDS.slice(0, 4).map(([k, ko, en]) =>
+    `<div><b>${k === "academia" ? n("academia") + n("industry") : n(k)}</b><span>${esc(k === "academia" ? t("research & industry", "국내 연구·기업") : t(en, ko))}</span></div>`).join("");
+  document.getElementById("wall").innerHTML = ALUMNI.filter(a => a[0] === "prof" && a[6]).map(a =>
+    `<div class="prof"><div class="ph"><img src="assets/people/${esc(a[6])}.jpg" alt="${esc(a[1])}" loading="lazy"></div><div class="b">
+     <b>${esc(t(a[2], a[1] + " 박사"))}</b><div class="org">${esc(a[3])} ${esc(a[4])}</div><div class="x">${esc(a[5])}${a[7] ? "<br>" + esc(a[7]) : ""}</div></div></div>`).join("");
+  document.getElementById("kinds").innerHTML = ALUMNI_KINDS.filter(k => k[0] !== "prof").map(([k, ko, en]) => {
+    const list = ALUMNI.filter(a => a[0] === k);
+    return `<div class="kind"><h3>${esc(t(en, ko))}<span>${esc(t(list.length + " people", list.length + "명"))}</span></h3><div class="alist">${list.map(a =>
+      `<div class="al">${av(a)}<div><b>${esc(t(a[2], a[1]))}</b><div class="org">${esc(a[3])}</div><small>${esc(a[4])}${a[5] ? " · E2AI " + esc(a[5]) : ""}</small>${a[7] ? `<small>${esc(a[7])}</small>` : ""}</div></div>`).join("")}</div></div>`;
+  }).join("");
+}
+E2.onLang(render);
+}
+</script>
+</body>
+</html>

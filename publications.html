@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications · E2AI Lab</title>
+<meta name="description" content="E2AI Lab (Environment & Energy AI Laboratory), Korea University. AI for water treatment, watershed modeling, green hydrogen and environmental risk. 고려대학교 환경·에너지 AI 연구실.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="band"><div class="wrap">
+  <div class="head-row"><h1 data-ko="논문·특허">Publications</h1><a class="more" id="scholar" href="#">Google Scholar →</a></div>
+  <p class="lead" data-ko="교신저자는 *로 표시했습니다. 2024년 이전 논문은 Google Scholar에서 볼 수 있습니다.">Corresponding authors are marked *. Papers before 2024 are listed on Google Scholar.</p>
+  <div class="filters" style="margin-top:28px">
+    <input id="q" type="search" placeholder="Search title, author or journal" aria-label="Search publications">
+  </div>
+  <div class="filters" id="topics" role="group" aria-label="Research area"></div>
+  <div class="filters" id="years" role="group" aria-label="Year"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="list"></div>
+</div></section>
+<section class="band soft" id="patents"><div class="wrap">
+  <h2 data-ko="특허">Patents</h2>
+  <div class="split">
+    <div><h3 data-ko="등록">Granted</h3><table><tbody id="granted"></tbody></table></div>
+    <div><h3 data-ko="출원">Pending</h3><table><tbody id="pending"></tbody></table></div>
+  </div>
+</div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/layout.js"></script>
+<script>
+{
+const {esc, t} = E2;
+document.getElementById("scholar").href = LAB.scholar;
+const q = document.getElementById("q");
+let topic = AREAS.some(a => "#" + a.key === location.hash) ? location.hash.slice(1) : "all", year = "all";
+const years = ["all", ...new Set(PUBS.map(p => p[1] || "review"))];
+const me = s => esc(s).replace(/(Kyung[- ]?Hwa Cho\*?|Kyunghwa Cho\*?)/g, "<b>$1</b>");
+function chips(id, items, cur, set) {
+  const box = document.getElementById(id);
+  box.innerHTML = items.map(([v, l]) => `<button class="chip" data-v="${esc(v)}" aria-pressed="${v == cur}">${esc(l)}</button>`).join("");
+  box.onclick = e => { const b = e.target.closest("button"); if (b) { set(b.dataset.v); render(); } };
+}
+function render() {
+  q.placeholder = t("Search title, author or journal", "제목, 저자, 학술지 검색");
+  chips("topics", [["all", t("All areas", "전체 분야")], ...AREAS.map(a => [a.key, t(a.en, a.ko)])], topic, v => topic = v);
+  chips("years", years.map(y => [y, y === "all" ? t("All years", "전체 연도") : y === "review" ? t("Under review", "심사 중") : y]), year, v => year = v);
+  const s = q.value.trim().toLowerCase();
+  const ps = PUBS.filter(p => (topic === "all" || E2.topic(p[4]) === topic) && (year === "all" || String(p[1] || "review") === year)
+    && (!s || (p[2] + p[3] + p[4]).toLowerCase().includes(s)));
+  document.getElementById("count").textContent = t(`${ps.length} papers`, `논문 ${ps.length}편`);
+  let html = "", last = null;
+  for (const p of ps) {
+    const y = p[1] || "review";
+    if (y !== last) { html += `<div class="yr">${esc(y === "review" ? t("Under review", "심사 중") : y)}</div>`; last = y; }
+    html += `<div class="pub"><span class="no">${p[0]}</span><div><div class="t">${esc(p[4])}</div><div class="a">${me(p[3])}</div><div class="v">${esc(p[2])}</div></div></div>`;
+  }
+  document.getElementById("list").innerHTML = html || `<p class="mute">${esc(t("No papers match. Try another word or clear the filters.", "검색 결과가 없습니다. 다른 단어로 찾거나 필터를 해제해 보세요."))}</p>`;
+}
+q.addEventListener("input", render);
+const row = ([n, title]) => `<tr><td class="k">${esc(n)}</td><td>${esc(title)}</td></tr>`;
+document.getElementById("granted").innerHTML = PATENTS.granted.map(row).join("");
+document.getElementById("pending").innerHTML = PATENTS.pending.map(row).join("");
+E2.onLang(render);
+}
+</script>
+</body>
+</html>

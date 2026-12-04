@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · E2AI Lab</title>
+<meta name="description" content="E2AI Lab (Environment & Energy AI Laboratory), Korea University. AI for water treatment, watershed modeling, green hydrogen and environmental risk. 고려대학교 환경·에너지 AI 연구실.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="hero page">
+  <div class="fig"><canvas id="river" aria-hidden="true"></canvas></div>
+  <div class="wrap">
+    <h1 data-ko="환경 시스템을 이해하고, 예측하고, 스스로 운전하게">Understand, forecast and run environmental systems</h1>
+    <p class="lead" data-ko="환경 시스템에 대한 깊은 이해와 정보처리 기술을 결합해, 지금까지 시도되지 않았던 분석·예측·최적화·자동화를 환경과 에너지 분야에 적용합니다.">We pair deep knowledge of environmental systems with machine learning, and apply analysis, forecasting, optimization and automation where they have not been tried before.</p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2 data-ko="연구 방식">How we work</h2>
+  <div class="grid" id="flow"></div>
+</div></section>
+
+<div id="areas"></div>
+
+<section class="band soft"><div class="wrap split">
+  <div>
+    <h2 data-ko="함께하는 기관">Who we work with</h2>
+    <p class="mute" data-ko="한국건설기술연구원(KICT), 한국원자력연구원(KAERI)과 학생을 공동 지도하고 있으며, HKUST, NTU 등 해외 대학과 학술교류를 하고 있습니다. 국내외 대학·연구소·기업과 공동연구를 진행합니다.">We co-advise students with KICT and KAERI, run academic exchanges with HKUST and NTU, and publish with universities, national labs and industry partners in Korea and abroad.</p>
+  </div>
+  <div class="cta b">
+    <h3 data-ko="현장 데이터가 있으신가요?">Have field data and a hard problem?</h3>
+    <p class="mute" data-ko="공정 운영 데이터, 수질 모니터링 자료, 위성·드론 영상 등 무엇이든 함께 이야기해 보세요.">Plant operating logs, monitoring records, satellite or drone imagery: let's talk about what they could do.</p>
+    <div class="btns"><a class="btn" href="join.html#industry" data-ko="공동연구 문의">Talk to us</a></div>
+  </div>
+</div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/layout.js"></script>
+<script>
+{
+const {esc, t} = E2;
+E2.river(document.getElementById("river"), { seed: 21, depth: 6, particles: 110 });
+const FLOW = [
+  ["Sense", "측정", "Sensors, satellites, drones, imaging flow cytometry and plant SCADA logs.", "센서, 위성, 드론, 이미징 유세포 분석, 공정 운전 기록을 수집합니다."],
+  ["Model", "모델링", "Deep learning grounded in physics: graph networks, transformers, SWAT and numerical-model hybrids.", "물리 기반 딥러닝: 그래프 신경망, 트랜스포머, SWAT·수치모델 결합."],
+  ["Optimize", "최적화", "Multi-objective and surrogate-assisted optimization of design and operating conditions.", "다목적·대리모델 기반 최적화로 설계와 운전 조건을 찾습니다."],
+  ["Operate", "자율 운전", "Reinforcement learning agents that run treatment and energy systems in real time.", "강화학습 에이전트가 수처리·에너지 시스템을 실시간으로 운전합니다."],
+];
+const METHODS = {
+  treat: ["Reverse osmosis", "Capacitive deionization", "Membrane fouling", "Multi-agent RL", "Digital twins"],
+  shed: ["SWAT + LSTM", "Graph neural networks", "Sentinel-2 / SAR", "Harmful algal blooms", "E. coli & pathogens"],
+  energy: ["PEM & alkaline electrolysis", "Off-grid hydrogen", "Energy dispatch RL", "Anaerobic digestion"],
+  risk: ["Molecular graphs", "Radionuclide transport", "Soil remediation", "Micropollutants", "Toxicokinetics"],
+};
+function render() {
+  document.getElementById("flow").innerHTML = FLOW.map((f, i) =>
+    `<div class="area"><span class="n">${i + 1} / 4</span><h3>${esc(t(f[0], f[1]))}</h3><p>${esc(t(f[2], f[3]))}</p></div>`).join("");
+  document.getElementById("areas").innerHTML = AREAS.map((a, i) => {
+    const ps = PUBS.filter(p => p[1] && E2.topic(p[4]) === a.key).slice(0, 4);
+    return `<section class="band${i % 2 ? " soft" : ""}" id="${a.key}"><div class="wrap split">
+      <div><span class="area" style="padding:0;background:none"><span class="ic">${E2.icons[i]}</span></span>
+        <h2 style="margin-top:16px">${esc(t(a.en, a.ko))}</h2><p class="lead">${esc(t(a.den, a.dko))}</p>
+        <div class="filters">${METHODS[a.key].map(m => `<span class="chip" style="display:inline-flex;align-items:center;cursor:default">${esc(m)}</span>`).join("")}</div></div>
+      <div><h3 style="margin-bottom:4px">${esc(t("Recent papers", "최근 논문"))}</h3>
+        ${ps.map(p => `<div class="pub"><span class="no">${p[1]}</span><div><div class="t">${esc(p[4])}</div><div class="v">${esc(p[2])}</div></div></div>`).join("")}
+        <p><a class="more" href="publications.html#${a.key}">${esc(t("All papers in this area →", "이 분야 논문 전체 →"))}</a></p></div>
+    </div></section>`;
+  }).join("");
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+E2.onLang(render);
+}
+</script>
+</body>
+</html>

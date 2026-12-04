@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E2AI Lab · Korea University</title>
+<meta name="description" content="E2AI Lab (Environment & Energy AI Laboratory), Korea University. AI for water treatment, watershed modeling, green hydrogen and environmental risk. 고려대학교 환경·에너지 AI 연구실.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="hero photo">
+  <div class="fig"></div>
+  <span class="cap" data-ko="ICML 2026, 서울">ICML 2026, Seoul</span>
+  <div class="wrap">
+    <h1 data-ko="깨끗한 물과 에너지를 위한 인공지능">AI for clean water and clean energy</h1>
+    <p class="lead" data-ko="고려대학교 환경·에너지 AI 연구실(E2AI)은 물환경, 수처리 공정, 수소 시스템의 데이터를 학습해 예측하고, 최적화하고, 스스로 운전하는 AI를 만듭니다.">The Environment &amp; Energy AI Lab at Korea University builds models that learn from water environments, treatment plants and hydrogen systems, then forecast, optimize and run them.</p>
+    <div class="btns">
+      <a class="btn" href="research.html" data-ko="연구 둘러보기">Explore our research</a>
+      <a class="btn ghost" href="join.html" data-ko="연구실 합류하기">Join the lab</a>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<section class="band proud"><div class="wrap">
+  <div class="head-row"><h2 data-ko="졸업생이 증명하는 연구실">Our alumni lead the field</h2><a class="more" style="color:#fff" href="alumni.html" data-ko="졸업생 진로 전체 →">All alumni →</a></div>
+  <p class="lead" data-ko="E2AI(UNIST 시절 포함) 출신 박사들은 전국 대학의 교수로, 정부출연연구소와 국가기관의 연구원으로, 해외 대학과 기업으로 진출했습니다.">PhDs and postdocs from our lab, including the UNIST years, now lead groups at universities, national research institutes, agencies and companies in Korea and abroad.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="wall" id="wall"></div>
+  <div class="chips" id="unis" style="margin-top:24px"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="head-row"><h2 data-ko="네 가지 연구 축">Four research directions</h2><a class="more" href="research.html" data-ko="연구 자세히 →">All research →</a></div>
+  <div class="grid" id="areas"></div>
+</div></section>
+
+<section class="band soft"><div class="wrap split">
+  <div>
+    <div class="head-row"><h2 data-ko="최근 소식">Latest news</h2><a class="more" href="news.html" data-ko="전체 소식 →">All news →</a></div>
+    <ul class="news" id="news"></ul>
+  </div>
+  <div>
+    <div class="head-row"><h2 data-ko="최근 논문">Recent papers</h2><a class="more" href="publications.html" data-ko="전체 논문 →">All papers →</a></div>
+    <div id="pubs"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div class="cta a">
+    <h2 data-ko="대학원생·학부 인턴 모집">Students: study with us</h2>
+    <p data-ko="환경공학과 AI를 함께 배우고 싶은 석·박사 지원자와 학부 인턴을 상시 모집합니다. 선배들처럼 교수, 정부출연연구소 연구원, 해외 연구자로 성장할 수 있도록 지원합니다.">We welcome MS, PhD and undergraduate intern applicants who want to work where environmental engineering meets AI. Our alumni now teach at universities and work at national labs and industry.</p>
+    <div class="btns"><a class="btn" href="join.html" data-ko="지원 안내">How to apply</a></div>
+  </div>
+  <div class="cta b" id="industry">
+    <h2 data-ko="기업·기관 공동연구">Industry and agencies: work with us</h2>
+    <p class="mute" data-ko="수처리·담수화 공정 자동화, 수질·녹조 예측, 수전해 최적화 등 현장 데이터를 가진 기관과 공동연구를 진행합니다.">We partner with operators and agencies who hold field data, on treatment and desalination automation, water quality and algal bloom forecasting, and electrolysis optimization.</p>
+    <div class="btns"><a class="btn line" href="join.html#industry" data-ko="공동연구 문의">Start a project</a></div>
+  </div>
+</div></section>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/layout.js"></script>
+<script>
+{
+const {esc, t} = E2;
+const top = Math.max(...PUBS.filter(p => p[1]).map(p => p[0])), ICONS = E2.icons;
+const current = MEMBERS.length + 1;
+const prof = ALUMNI.filter(a => a[0] === "prof").length;
+const count = k => ALUMNI.filter(a => a[0] === k).length;
+const topic = E2.topic;
+function render() {
+  document.getElementById("stats").innerHTML = [
+    [top, t("journal papers", "학술지 논문")],
+    [PATENTS.granted.length, t("registered patents", "등록 특허")],
+    [current, t("current members", "현재 구성원")],
+    ["2013", t("founded at UNIST", "UNIST에서 시작")],
+  ].map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
+  document.getElementById("kpis").innerHTML = [
+    [prof, t("professors", "대학 교수")], [count("inst"), t("national labs & agencies", "정출연·공공기관")],
+    [count("abroad"), t("abroad", "해외 대학·연구기관")], [count("academia") + count("industry"), t("research & industry", "국내 연구·기업")],
+  ].map(([n, l]) => `<div><b>${n}</b><span>${esc(l)}</span></div>`).join("");
+  document.getElementById("wall").innerHTML = ALUMNI.filter(a => a[0] === "prof" && a[6]).map(a =>
+    `<div class="prof"><div class="ph"><img src="assets/people/${esc(a[6])}.jpg" alt="${esc(a[1])}" loading="lazy"></div><div class="b">
+     <b>${esc(t(a[2].replace(/^Dr\. /, "Dr. "), a[1] + " 박사"))}</b><div class="org">${esc(a[3])} ${esc(a[4])}</div><div class="x">${esc(a[5])}</div></div></div>`).join("");
+  document.getElementById("unis").innerHTML = ALUMNI.filter(a => a[0] === "prof" && !a[6]).map(a =>
+    `<span>${esc(a[1])} · ${esc(a[3])}</span>`).join("");
+  document.getElementById("areas").innerHTML = AREAS.map((a, i) => {
+    const n = PUBS.filter(p => p[1] >= 2024 && topic(p[4]) === a.key).length;
+    return `<a class="area" href="research.html#${a.key}"><span class="ic">${ICONS[i]}</span><h3>${esc(t(a.en, a.ko))}</h3><p>${esc(t(a.den, a.dko))}</p>
+      <span class="n">${esc(t(n + " papers since 2024 →", "2024년 이후 논문 " + n + "편 →"))}</span></a>`;
+  }).join("");
+  document.getElementById("news").innerHTML = NEWS.slice(0, 5).map(n =>
+    `<li><time>${esc(n[0].replace("~", ""))}</time><div><span class="tag ${esc(n[1])}">${esc(E2.tag(n[1]))}</span>${esc(t(n[3], n[2]))}${n[4] ? `<img class="nimg" src="${esc(n[4])}" alt="" loading="lazy">` : ""}</div></li>`).join("");
+  document.getElementById("pubs").innerHTML = [260, 253, 263, 256].map(no => PUBS.find(p => p[0] === no)).map(p =>
+    `<div class="pub"><span class="no">${p[1]}</span><div><div class="t">${esc(p[4])}</div><div class="v">${esc(p[2])}</div></div></div>`).join("");
+}
+E2.onLang(render);
+}
+</script>
+</body>
+</html>
