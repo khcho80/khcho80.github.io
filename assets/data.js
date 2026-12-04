@@ -225,7 +225,7 @@ window.PATENTS = {
 window.NEWS = [
   ["2026.12", "교류", "이승현 학생, 예일대학교 김재홍 교수 연구실에서 인턴 연구 시작", "Seunghyeon Lee begins a research internship in Prof. Jae-Hong Kim's lab at Yale University"],
   ["2026.12", "연구실", "Devender Takhar 박사, 박사후연구원으로 합류", "Dr. Devender Takhar joins the lab as a postdoctoral researcher"],
-  ["2026.12.04", "교류", "조경화 교수 명예교수, 허윤창 학생 교환학생으로 태국 방콕 방문", "Prof. Kyung Hwa Cho (Honorary Professor) and Yunchang Heo (exchange student) visit Bangkok, Thailand", "assets/news/2026-12-bangkok.jpg"],
+  ["2026.12.04", "교류", "조경화 교수 명예교수, 허윤창 학생 교환학생으로 태국 쭐라롱꼰대학교 방문", "Prof. Kyung Hwa Cho (Honorary Professor) and Yunchang Heo (exchange student) visit Chulalongkorn University, Thailand", "assets/news/2026-12-bangkok.jpg"],
   ["2026.12", "임용", "김효겸 박사, 건국대학교 환경보건과학과 교수 임용 확정", "Dr. Hyo Gyeom Kim to join Konkuk University as faculty"],
   ["2026.08.01", "임용", "정희원 박사, 충남대학교 환경공학과 조교수 임용", "Dr. Heewon Jeong appointed Assistant Professor, Chungnam National University"],
   ["2026.06.22", "수상", "나성연·이수인·윤병찬·성민경, AI 서울테크 연구지원 사업 선정", "Four students selected for the AI Seoul Tech research fellowship"],
