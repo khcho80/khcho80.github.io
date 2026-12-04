@@ -27,10 +27,9 @@
 
 <section class="band proud"><div class="wrap">
   <div class="head-row"><h2 data-ko="졸업생이 증명하는 연구실">Our alumni lead the field</h2><a class="more" style="color:#fff" href="alumni.html" data-ko="졸업생 진로 전체 →">All alumni →</a></div>
-  <p class="lead" data-ko="E2AI(UNIST 시절 포함) 출신 박사들은 전국 대학의 교수로, 정부출연연구소와 국가기관의 연구원으로, 해외 대학과 기업으로 진출했습니다.">PhDs and postdocs from our lab, including the UNIST years, now lead groups at universities, national research institutes, agencies and companies in Korea and abroad.</p>
-  <div class="kpis" id="kpis"></div>
+  <p class="lead" data-ko="E2AI(UNIST 시절 포함) 출신 연구자들은 대학, 정부출연연구소와 공공기관, 해외 대학과 연구기관, 국내 연구 현장과 기업 등 다양한 길로 진출했습니다.">PhDs and postdocs from our lab, including the UNIST years, now lead groups at universities, national research institutes, agencies and companies in Korea and abroad.</p>
+  <div class="kpis k5" id="kpis"></div>
   <div class="wall" id="wall"></div>
-  <div class="chips" id="unis" style="margin-top:24px"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -79,15 +78,10 @@ function render() {
     [current, t("current members", "현재 구성원")],
     ["2013", t("founded at UNIST", "UNIST에서 시작")],
   ].map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
-  document.getElementById("kpis").innerHTML = [
-    [prof, t("professors", "대학 교수")], [count("inst"), t("national labs & agencies", "정출연·공공기관")],
-    [count("abroad"), t("abroad", "해외 대학·연구기관")], [count("academia") + count("industry"), t("research & industry", "국내 연구·기업")],
-  ].map(([n, l]) => `<div><b>${n}</b><span>${esc(l)}</span></div>`).join("");
-  document.getElementById("wall").innerHTML = ALUMNI.filter(a => a[0] === "prof" && a[6]).map(a =>
-    `<div class="prof"><div class="ph"><img src="assets/people/${esc(a[6])}.jpg" alt="${esc(a[1])}" loading="lazy"></div><div class="b">
-     <b>${esc(t(a[2].replace(/^Dr\. /, "Dr. "), a[1] + " 박사"))}</b><div class="org">${esc(a[3])} ${esc(a[4])}</div><div class="x">${esc(a[5])}</div></div></div>`).join("");
-  document.getElementById("unis").innerHTML = ALUMNI.filter(a => a[0] === "prof" && !a[6]).map(a =>
-    `<span>${esc(a[1])} · ${esc(a[3])}</span>`).join("");
+  document.getElementById("kpis").innerHTML = ALUMNI_KINDS.map(([k, ko, en]) =>
+    `<div><b>${count(k)}</b><span>${esc(t(en, ko))}</span></div>`).join("");
+  // round-robin across career paths, so the home page shows the whole range
+  document.getElementById("wall").innerHTML = E2.mixAlumni().filter(a => a[6]).slice(0, 8).map(E2.alumCard).join("");
   document.getElementById("areas").innerHTML = AREAS.map((a, i) => {
     const n = PUBS.filter(p => p[1] >= 2024 && topic(p[4]) === a.key).length;
     return `<a class="area" href="research.html#${a.key}"><span class="ic">${ICONS[i]}</span><h3>${esc(t(a.en, a.ko))}</h3><p>${esc(t(a.den, a.dko))}</p>

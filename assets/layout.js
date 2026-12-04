@@ -75,6 +75,16 @@ const ICONS = [
   `<svg viewBox="0 0 32 32" ${s}><circle cx="9" cy="10" r="3"/><circle cx="23" cy="9" r="3"/><circle cx="16" cy="22" r="3" stroke="#e2c27d"/><path d="M11 12l4 8M21 11l-4 9M12 10h8"/></svg>`,
 ];
 window.E2.icons = ICONS;
+/* Alumni in round-robin order across career kinds, so no one path dominates. */
+window.E2.mixAlumni = () => {
+  const groups = window.ALUMNI_KINDS.map(([k]) => window.ALUMNI.filter(a => a[0] === k));
+  const out = [];
+  for (let i = 0; groups.some(g => g[i]); i++) groups.forEach(g => g[i] && out.push(g[i]));
+  return out;
+};
+window.E2.kindName = k => { const r = window.ALUMNI_KINDS.find(x => x[0] === k); return r ? t(r[2], r[1]) : k; };
+window.E2.alumCard = a => `<div class="prof" data-kind="${esc(a[0])}"><div class="ph">${a[6] ? `<img src="assets/people/${esc(a[6])}.jpg" alt="${esc(a[1])}" loading="lazy">` : esc(a[1].slice(-2))}</div><div class="b">
+  <span class="kt">${esc(window.E2.kindName(a[0]))}</span><b>${esc(t(a[2], a[1]))}</b><div class="org">${esc(a[3])}</div><div class="x">${esc(a[4])}${a[5] ? " · E2AI " + esc(a[5]) : ""}${a[7] ? "<br>" + esc(a[7]) : ""}</div></div></div>`;
 const TAGS = { 임용: "Faculty", 수상: "Award", 취업: "Career", 연구실: "Lab", 진학: "Study", 교류: "Exchange" };
 window.E2.tag = k => t(TAGS[k] || k, k);
 window.E2.topic = title => TOPIC_RULES.find(([, re]) => re.test(title))[0];

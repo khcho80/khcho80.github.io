@@ -13,14 +13,16 @@
 <main>
 <section class="band proud"><div class="wrap">
   <h1 style="color:#fff" data-ko="졸업생 진로">Alumni careers</h1>
-  <p class="lead" data-ko="UNIST 시절부터 고려대학교까지, E2AI에서 연구한 박사와 석사들은 대학 교수, 정부출연연구소 연구원, 해외 연구자, 기업 AI 엔지니어로 활약하고 있습니다.">From our UNIST years to Korea University, PhDs and master's graduates of E2AI now work as professors, national lab researchers, scientists abroad and AI engineers.</p>
-  <div class="kpis" id="kpis"></div>
-  <div class="wall" id="wall"></div>
+  <p class="lead" data-ko="UNIST 시절부터 고려대학교까지, E2AI에서 연구한 박사와 석사들은 대학, 정부출연연구소와 공공기관, 해외 대학과 연구기관, 국내 연구 현장과 기업 등 다양한 길에서 활약하고 있습니다.">From our UNIST years to Korea University, PhDs and master's graduates of E2AI now work across many paths: universities, national labs and agencies, research groups abroad, and industry.</p>
+  <div class="kpis k5" id="kpis"></div>
 </div></section>
-<section class="band"><div class="wrap" id="kinds"></div></section>
+<section class="band"><div class="wrap">
+  <div class="chips filter" id="filter" role="group" aria-label="Filter"></div>
+  <div class="wall" id="wall" style="margin-top:24px"></div>
+</div></section>
 <section class="band soft"><div class="wrap split">
   <div><h2 data-ko="다음 주인공은 당신입니다">You could be next</h2>
-    <p class="lead" data-ko="연구실에서는 국제 학술지 주저자 논문, 학회 발표, 해외 학술교류, 연구 펠로우십 지원을 통해 졸업 후 교수와 연구자로 성장할 수 있도록 돕습니다.">We help students grow into professors and researchers through first-author journal papers, conference talks, international exchanges and fellowship applications.</p></div>
+    <p class="lead" data-ko="연구실에서는 국제 학술지 주저자 논문, 학회 발표, 해외 학술교류, 연구 펠로우십 지원을 통해 졸업 후 학계, 연구기관, 산업계 어디서든 성장할 수 있도록 돕습니다.">We help students grow into leaders in academia, research institutes or industry through first-author journal papers, conference talks, international exchanges and fellowship applications.</p></div>
   <div class="cta b"><h3 data-ko="졸업생 소식을 알려 주세요">Alumni: tell us your news</h3>
     <p class="mute" data-ko="새 자리로 옮기셨거나 소식이 있으면 메일로 알려 주세요. 이 페이지에 반영하겠습니다.">Moved to a new position? Email us and we will update this page.</p>
     <p class="email" id="email" style="font-size:18px"></p></div>
@@ -33,19 +35,19 @@
 const {esc, t} = E2;
 document.getElementById("email").textContent = LAB.email;
 const n = k => ALUMNI.filter(a => a[0] === k).length;
-const av = a => `<span class="av">${a[6] ? `<img src="assets/people/${esc(a[6])}.jpg" alt="" loading="lazy">` : esc(/[가-힣]/.test(a[1]) ? a[1].slice(-2) : a[1].split(" ").map(w => w[0]).join("").slice(0, 2))}</span>`;
+const _av = a => `<span class="av">${a[6] ? `<img src="assets/people/${esc(a[6])}.jpg" alt="" loading="lazy">` : esc(/[가-힣]/.test(a[1]) ? a[1].slice(-2) : a[1].split(" ").map(w => w[0]).join("").slice(0, 2))}</span>`;
+let pick = "all";
 function render() {
-  document.getElementById("kpis").innerHTML = ALUMNI_KINDS.slice(0, 4).map(([k, ko, en]) =>
-    `<div><b>${k === "academia" ? n("academia") + n("industry") : n(k)}</b><span>${esc(k === "academia" ? t("research & industry", "국내 연구·기업") : t(en, ko))}</span></div>`).join("");
-  document.getElementById("wall").innerHTML = ALUMNI.filter(a => a[0] === "prof" && a[6]).map(a =>
-    `<div class="prof"><div class="ph"><img src="assets/people/${esc(a[6])}.jpg" alt="${esc(a[1])}" loading="lazy"></div><div class="b">
-     <b>${esc(t(a[2], a[1] + " 박사"))}</b><div class="org">${esc(a[3])} ${esc(a[4])}</div><div class="x">${esc(a[5])}${a[7] ? "<br>" + esc(a[7]) : ""}</div></div></div>`).join("");
-  document.getElementById("kinds").innerHTML = ALUMNI_KINDS.filter(k => k[0] !== "prof").map(([k, ko, en]) => {
-    const list = ALUMNI.filter(a => a[0] === k);
-    return `<div class="kind"><h3>${esc(t(en, ko))}<span>${esc(t(list.length + " people", list.length + "명"))}</span></h3><div class="alist">${list.map(a =>
-      `<div class="al">${av(a)}<div><b>${esc(t(a[2], a[1]))}</b><div class="org">${esc(a[3])}</div><small>${esc(a[4])}${a[5] ? " · E2AI " + esc(a[5]) : ""}</small>${a[7] ? `<small>${esc(a[7])}</small>` : ""}</div></div>`).join("")}</div></div>`;
-  }).join("");
+  document.getElementById("kpis").innerHTML = ALUMNI_KINDS.map(([k, ko, en]) =>
+    `<div><b>${n(k)}</b><span>${esc(t(en, ko))}</span></div>`).join("");
+  document.getElementById("filter").innerHTML = [["all", "전체", "All"], ...ALUMNI_KINDS].map(([k, ko, en]) =>
+    `<button class="chip" data-k="${k}" aria-pressed="${k === pick}">${esc(t(en, ko))} <small>${k === "all" ? ALUMNI.length : n(k)}</small></button>`).join("");
+  const list = pick === "all" ? E2.mixAlumni() : ALUMNI.filter(a => a[0] === pick);
+  document.getElementById("wall").innerHTML = list.map(E2.alumCard).join("");
 }
+document.getElementById("filter").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; pick = b.dataset.k; render();
+});
 E2.onLang(render);
 }
 </script>

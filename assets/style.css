@@ -201,3 +201,11 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 @media(max-width:640px){.pi{grid-template-columns:minmax(0,1fr)}}
 .nimg{display:block;width:100%;max-width:560px;border-radius:12px;margin-top:12px}
 .tag.교류{background:#e6eef7;color:#1f4e86}
+
+.kpis.k5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.kpis.k5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.kpis.k5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prof .kt{display:inline-block;font-size:12px;font-weight:600;color:#8b0029;background:#f5dde2;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.filter .chip small{opacity:.7;margin-left:4px}
+.prof b{display:block}
+.band:not(.proud) .prof{border:1px solid var(--line)}
