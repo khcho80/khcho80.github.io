@@ -116,7 +116,7 @@ window.ALUMNI_KINDS = [
 
 /* [no, year or status, venue, authors, title]. Year 0 = under review. */
 /* Paper numbers that have a graphical abstract at assets/ga/{no}.jpg */
-window.GA = [];
+window.GA = [263, 262, 261, 260, 259, 258, 257, 256, 255, 254, 253, 252, 251, 250, 249, 248, 246, 245, 243, 241, 238, 236, 235, 234, 233, 232, 231, 230, 227, 224, 222, 221, 219, 218, 217, 216, 215, 214, 213, 212, 211, 210, 207, 206, 205, 204, 203, 199, 191];
 
 window.PUBS = [
   [271, 0, "Submitted", "Jinuk Kim, Jin Hwi Kim, Dae Seong Jeong, Seongjoon Kim*, Kyung Hwa Cho*", "Predicting aquatic ecosystem health indices and quantifying watershed contributions along a river network using graph neural networks"],
