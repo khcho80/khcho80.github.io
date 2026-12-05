@@ -115,6 +115,9 @@ window.ALUMNI_KINDS = [
 ];
 
 /* [no, year or status, venue, authors, title]. Year 0 = under review. */
+/* Paper numbers that have a graphical abstract at assets/ga/{no}.jpg */
+window.GA = [];
+
 window.PUBS = [
   [271, 0, "Submitted", "Jinuk Kim, Jin Hwi Kim, Dae Seong Jeong, Seongjoon Kim*, Kyung Hwa Cho*", "Predicting aquatic ecosystem health indices and quantifying watershed contributions along a river network using graph neural networks"],
   [270, 0, "Under review", "Seongyeon Na, Heewon Jeong, Ilgook Kim, Gayeon Kim, In-Ho Yoon*, Kyung Hwa Cho*", "Language model-based deep learning framework for predicting radionuclide desorption efficiency in soils"],

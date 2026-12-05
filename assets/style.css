@@ -209,3 +209,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 .filter .chip small{opacity:.7;margin-left:4px}
 .prof b{display:block}
 .band:not(.proud) .prof{border:1px solid var(--line)}
+
+.pub.has-ga{grid-template-columns:3.2em minmax(0,1fr) 200px}
+.pub .ga img{width:200px;border-radius:8px;border:1px solid var(--line);background:#fff;display:block}
+@media(max-width:700px){.pub.has-ga{grid-template-columns:3.2em minmax(0,1fr)}.pub .ga{grid-column:2}.pub .ga img{width:100%;max-width:360px}}
