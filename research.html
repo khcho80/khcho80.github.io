@@ -19,11 +19,6 @@
   </div>
 </section>
 
-<section class="band"><div class="wrap">
-  <h2 data-ko="연구 방식">How we work</h2>
-  <div class="grid" id="flow"></div>
-</div></section>
-
 <div id="areas"></div>
 
 <section class="band soft"><div class="wrap split">
@@ -44,12 +39,6 @@
 {
 const {esc, t} = E2;
 E2.river(document.getElementById("river"), { seed: 21, depth: 6, particles: 110 });
-const FLOW = [
-  ["Sense", "측정", "Sensors, satellites, drones, imaging flow cytometry and plant SCADA logs.", "센서, 위성, 드론, 이미징 유세포 분석, 공정 운전 기록을 수집합니다."],
-  ["Model", "모델링", "Deep learning grounded in physics: graph networks, transformers, SWAT and numerical-model hybrids.", "물리 기반 딥러닝: 그래프 신경망, 트랜스포머, SWAT·수치모델 결합."],
-  ["Optimize", "최적화", "Multi-objective and surrogate-assisted optimization of design and operating conditions.", "다목적·대리모델 기반 최적화로 설계와 운전 조건을 찾습니다."],
-  ["Operate", "자율 운전", "Reinforcement learning agents that run treatment and energy systems in real time.", "강화학습 에이전트가 수처리·에너지 시스템을 실시간으로 운전합니다."],
-];
 const METHODS = {
   treat: ["Reverse osmosis", "Capacitive deionization", "Membrane fouling", "Multi-agent RL", "Digital twins"],
   shed: ["SWAT + LSTM", "Graph neural networks", "Sentinel-2 / SAR", "Harmful algal blooms", "E. coli & pathogens"],
@@ -57,8 +46,6 @@ const METHODS = {
   risk: ["Molecular graphs", "Radionuclide transport", "Soil remediation", "Micropollutants", "Toxicokinetics"],
 };
 function render() {
-  document.getElementById("flow").innerHTML = FLOW.map((f, i) =>
-    `<div class="area"><span class="n">${i + 1} / 4</span><h3>${esc(t(f[0], f[1]))}</h3><p>${esc(t(f[2], f[3]))}</p></div>`).join("");
   document.getElementById("areas").innerHTML = AREAS.map((a, i) => {
     const ps = PUBS.filter(p => p[1] && E2.topic(p[4]) === a.key).slice(0, 4);
     return `<section class="band${i % 2 ? " soft" : ""}" id="${a.key}"><div class="wrap split">
