@@ -34,7 +34,7 @@
 
 <section class="band"><div class="wrap">
   <div class="head-row"><h2 data-ko="네 가지 연구 축">Four research directions</h2><a class="more" href="research.html" data-ko="연구 자세히 →">All research →</a></div>
-  <div class="grid" id="areas"></div>
+  <div class="grid g2" id="areas"></div>
 </div></section>
 
 <section class="band soft"><div class="wrap split">
@@ -63,6 +63,7 @@
 </main>
 <script src="assets/data.js"></script>
 <script src="assets/layout.js"></script>
+<script src="assets/anim.js"></script>
 <script>
 {
 const {esc, t} = E2;
@@ -84,9 +85,10 @@ function render() {
   document.getElementById("wall").innerHTML = E2.mixAlumni().filter(a => a[6]).slice(0, 8).map(E2.alumCard).join("");
   document.getElementById("areas").innerHTML = AREAS.map((a, i) => {
     const n = PUBS.filter(p => p[1] >= 2024 && topic(p[4]) === a.key).length;
-    return `<a class="area" href="research.html#${a.key}"><span class="ic">${ICONS[i]}</span><h3>${esc(t(a.en, a.ko))}</h3><p>${esc(t(a.den, a.dko))}</p>
+    return `<a class="area" href="research.html#${a.key}"><figure class="scene"><canvas data-scene="${a.key}" role="img" aria-label="${esc(t(a.en, a.ko))}"></canvas></figure><h3>${esc(t(a.en, a.ko))}</h3><p>${esc(t(a.den, a.dko))}</p>
       <span class="n">${esc(t(n + " papers since 2024 →", "2024년 이후 논문 " + n + "편 →"))}</span></a>`;
   }).join("");
+  document.querySelectorAll("canvas[data-scene]").forEach(c => E2.scene(c, c.dataset.scene));
   document.getElementById("news").innerHTML = NEWS.slice(0, 5).map(n =>
     `<li><time>${esc(n[0].replace("~", ""))}</time><div><span class="tag ${esc(n[1])}">${esc(E2.tag(n[1]))}</span>${esc(t(n[3], n[2]))}${n[4] ? `<img class="nimg" src="${esc(n[4])}" alt="" loading="lazy">` : ""}</div></li>`).join("");
   document.getElementById("pubs").innerHTML = [269, 260, 278, 263].map(no => PUBS.find(p => p[0] === no)).map(p =>

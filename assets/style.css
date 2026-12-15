@@ -216,3 +216,5 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 /* research-area animations (assets/anim.js) */
 .scene{margin:0 0 28px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:radial-gradient(120% 140% at 15% 0%,#8b0029 0%,#5e001c 55%,#3a0011 100%);box-shadow:0 10px 30px rgba(78,0,23,.18)}
 .scene canvas{display:block;width:100%;height:100%}
+.grid.g2{grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))}
+.area .scene{margin:-12px -8px 8px}
