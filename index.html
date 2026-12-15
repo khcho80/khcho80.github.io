@@ -89,7 +89,7 @@ function render() {
   }).join("");
   document.getElementById("news").innerHTML = NEWS.slice(0, 5).map(n =>
     `<li><time>${esc(n[0].replace("~", ""))}</time><div><span class="tag ${esc(n[1])}">${esc(E2.tag(n[1]))}</span>${esc(t(n[3], n[2]))}${n[4] ? `<img class="nimg" src="${esc(n[4])}" alt="" loading="lazy">` : ""}</div></li>`).join("");
-  document.getElementById("pubs").innerHTML = [260, 253, 263, 256].map(no => PUBS.find(p => p[0] === no)).map(p =>
+  document.getElementById("pubs").innerHTML = [269, 260, 278, 263].map(no => PUBS.find(p => p[0] === no)).map(p =>
     `<div class="pub"><span class="no">${p[1]}</span><div><div class="t">${esc(p[4])}</div><div class="v">${esc(p[2])}</div></div></div>`).join("");
 }
 E2.onLang(render);
