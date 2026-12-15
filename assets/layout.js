@@ -67,6 +67,24 @@ menu.addEventListener("click", () => {
 });
 applyLang();
 
+/* Visitor count, bottom right: one hit per browser session, otherwise just read. */
+{
+  const API = "https://abacus.jasoncameron.dev", KEY = "khcho80.github.io/visits";
+  const box = document.createElement("div");
+  box.className = "visits"; box.hidden = true;
+  document.body.append(box);
+  let first = false;
+  try { first = !sessionStorage.getItem("e2ai-visit"); } catch (e) {}
+  fetch(`${API}/${first ? "hit" : "get"}/${KEY}`).then(r => r.ok ? r.json() : Promise.reject())
+    .then(({ value }) => {
+      if (typeof value !== "number") return;
+      try { sessionStorage.setItem("e2ai-visit", "1"); } catch (e) {}
+      const n = value.toLocaleString("en-US");
+      window.E2.onLang(() => { box.textContent = `${t("Visitors", "방문자")} ${n}`; });
+      box.hidden = false;
+    }).catch(() => {});
+}
+
 const s = 'fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 const ICONS = [
   `<svg viewBox="0 0 32 32" ${s}><path d="M4 10h24M4 16h24M4 22h24"/><path d="M10 7v18M22 7v18" stroke="#e2c27d"/></svg>`,
