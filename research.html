@@ -35,6 +35,7 @@
 </main>
 <script src="assets/data.js"></script>
 <script src="assets/layout.js"></script>
+<script src="assets/anim.js"></script>
 <script>
 {
 const {esc, t} = E2;
@@ -52,11 +53,13 @@ function render() {
       <div><span class="area" style="padding:0;background:none"><span class="ic">${E2.icons[i]}</span></span>
         <h2 style="margin-top:16px">${esc(t(a.en, a.ko))}</h2><p class="lead">${esc(t(a.den, a.dko))}</p>
         <div class="filters">${METHODS[a.key].map(m => `<span class="chip" style="display:inline-flex;align-items:center;cursor:default">${esc(m)}</span>`).join("")}</div></div>
-      <div><h3 style="margin-bottom:4px">${esc(t("Recent papers", "최근 논문"))}</h3>
+      <div><figure class="scene"><canvas data-scene="${a.key}" role="img" aria-label="${esc(t(a.en, a.ko))}"></canvas></figure>
+        <h3 style="margin-bottom:4px">${esc(t("Recent papers", "최근 논문"))}</h3>
         ${ps.map(p => `<div class="pub"><span class="no">${p[1]}</span><div><div class="t">${esc(p[4])}</div><div class="v">${esc(p[2])}</div></div></div>`).join("")}
         <p><a class="more" href="publications.html#${a.key}">${esc(t("All papers in this area →", "이 분야 논문 전체 →"))}</a></p></div>
     </div></section>`;
   }).join("");
+  document.querySelectorAll("canvas[data-scene]").forEach(c => E2.scene(c, c.dataset.scene));
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 E2.onLang(render);

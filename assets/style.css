@@ -213,3 +213,6 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 .pub.has-ga{grid-template-columns:3.2em minmax(0,1fr) 200px}
 .pub .ga img{width:200px;border-radius:8px;border:1px solid var(--line);background:#fff;display:block}
 @media(max-width:700px){.pub.has-ga{grid-template-columns:3.2em minmax(0,1fr)}.pub .ga{grid-column:2}.pub .ga img{width:100%;max-width:360px}}
+/* research-area animations (assets/anim.js) */
+.scene{margin:0 0 28px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:radial-gradient(120% 140% at 15% 0%,#8b0029 0%,#5e001c 55%,#3a0011 100%);box-shadow:0 10px 30px rgba(78,0,23,.18)}
+.scene canvas{display:block;width:100%;height:100%}
