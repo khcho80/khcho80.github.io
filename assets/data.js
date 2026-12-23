@@ -98,7 +98,7 @@ window.ALUMNI = [
   ["inst", "권용성", "Yong Sung Kwon", "국립생태원", "연구원", "석사 2017–2020", "yong-sung-kwon", "2020년 입사"],
   ["abroad", "Ather Abbas", "Dr. Ather Abbas", "KAUST (사우디아라비아)", "연구교수", "박사·박사후연구원 2018–2023", "ather-abbas", "유역 환경 데이터 머신러닝 연구"],
   ["abroad", "윤나경", "Nakyung Yoon", "Johns Hopkins University (미국)", "박사과정", "학부 인턴·석사 2021–2022", "nakyung-yoon", "전기화학적 수처리 연구"],
-  ["abroad", "이지예", "Jiye Lee", "University of Maryland, College Park (미국)", "박사과정", "학부 인턴·석사 2021–2023", "jiye-lee", "미국 농무부 연구센터에서 유역환경 연구"],
+  ["abroad", "이지예", "Dr. Jiye Lee", "USDA ARS, Davis (미국 농무부 농업연구청)", "박사후연구원", "학부 인턴·석사 2021–2023", "jiye-lee", "University of Maryland, College Park 박사"],
   ["abroad", "Zeeshan Haider Jaffari", "Dr. Zeeshan Haider Jaffari", "Stevens Institute of Technology (미국)", "연구교수", "박사후연구원 2022–2023", "zeeshan-haider-jaffari", "건국대학교 연구교수 역임"],
   ["academia", "윤다은", "Dr. Daeun Yun", "영남대학교", "박사후연구원", "석·박사 2020–2025", "daeun-yun", ""],
     ["academia", "유성일", "Sungil Yu", "UNIST", "박사과정", "박사과정 2022–2023", "sungil-yu", ""],
@@ -239,6 +239,7 @@ window.PATENTS = {
 
 /* 소식: [날짜, 분류, 한국어 제목, English headline, 사진(선택)]. 최신순. 날짜는 기존 게시판 글 기준. */
 window.NEWS = [
+  ["2026.12", "취업", "이지예 박사, University of Maryland 박사학위 취득 후 미국 농무부 농업연구청(USDA ARS, Davis) 박사후연구원으로 근무", "Dr. Jiye Lee earns her PhD at the University of Maryland and joins USDA ARS in Davis as a postdoctoral researcher"],
   ["2026.12", "교류", "이승현 학생, 예일대학교 김재홍 교수 연구실에서 인턴 연구 시작", "Seunghyeon Lee begins a research internship in Prof. Jae-Hong Kim's lab at Yale University"],
   ["2026.12", "연구실", "Devender Takhar 박사, 박사후연구원으로 합류", "Dr. Devender Takhar joins the lab as a postdoctoral researcher"],
   ["2026.12.04", "교류", "조경화 교수 명예교수, 허윤창 학생 교환학생으로 태국 쭐라롱꼰대학교 방문", "Prof. Kyung Hwa Cho (Honorary Professor) and Yunchang Heo (exchange student) visit Chulalongkorn University, Thailand", "assets/news/2026-12-bangkok.jpg"],
