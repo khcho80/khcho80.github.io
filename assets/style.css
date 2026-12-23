@@ -221,3 +221,17 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 
 .visits{position:fixed;right:12px;bottom:10px;z-index:15;font:12px/1 var(--text);letter-spacing:.02em;color:var(--mute);background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--line);border-left:3px solid #8b0029;padding:5px 9px;border-radius:4px;backdrop-filter:blur(6px);pointer-events:none;font-variant-numeric:tabular-nums}
 @media print{.visits{display:none}}
+/* phones: keep logo, language and menu on one row; counter sits below the footer instead of over content */
+@media(max-width:860px){
+  .top .wrap{gap:8px;flex-wrap:wrap}
+  .logo{min-width:0}
+  .lang{order:2;padding:8px 12px}
+  .menu{order:3}
+  .visits{position:static;display:block;width:fit-content;margin:0 auto 16px;backdrop-filter:none}
+  .visits[hidden]{display:none}
+}
+@media(max-width:420px){
+  .logo{font-size:18px;gap:8px}
+  .logo small{font-size:12px}
+  .lang,.menu{min-height:38px}
+}
